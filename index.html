@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report Check</title>
+<meta name="description" content="Check on your own device whether a Turnitin report PDF shows signs of being fake. Turnitin রিপোর্টের PDF-এ নকল হওয়ার চিহ্ন আছে কি না, নিজের ডিভাইসেই দেখুন।">
+<meta property="og:title" content="Report Check: is this Turnitin report real or fake?">
+<meta property="og:description" content="Choose a report PDF and see whether it shows signs of being fake. Free, in English and Bangla. Files stay on your device.">
+<meta property="og:url" content="https://shakhawataiub.github.io/report-check/">
+<link rel="canonical" href="https://shakhawataiub.github.io/report-check/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12141f);--ink:light-dark(#171a2b,#eef0f7);--soft:light-dark(#5a6076,#a9afc6);--line:light-dark(#d9dcea,#31364d);--pad:light-dark(#27348b,#1d2556);--padink:#fff;--blue:light-dark(#27348b,#9fabff);--red:light-dark(#c8102e,#ff7683);--amber:light-dark(#9a5b00,#f2b455);--band:light-dark(#dfe3fb,#2b3467)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Hind Siliguri","Noto Sans Bengali","Nirmala UI","Bangla Sangam MN",sans-serif;overflow-x:clip}
+h1,h2,.stamp{font-family:"Anek Bangla","Hind Siliguri","Noto Sans Bengali","Nirmala UI",sans-serif;font-weight:700}
+h2{font-size:26px;line-height:1.2;margin:0 0 14px}
+p{margin:0}
+.wrap{max-width:860px;margin:auto;padding-inline:max(18px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pad);color:var(--padink);padding-block:clamp(26px,5vw,48px) clamp(74px,10vw,104px)}
+.top h1{font-size:clamp(32px,7vw,50px);line-height:1.12;margin:0 0 10px;text-wrap:balance}
+.top p{max-width:34em}
+.pick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}
+.pick label{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border-radius:8px;background:#fff;color:#27348b;font-weight:600;font-size:19px;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick input:focus-visible+label{outline:3px solid #ffd76a;outline-offset:3px}
+.pick small{font-size:15px;max-width:25em;line-height:1.45}
+html:lang(en) h1{letter-spacing:-.01em}
+.lang{display:flex;justify-content:flex-end;gap:4px;margin:-8px 0 14px}
+.lang button{min-height:44px;padding:4px 16px;border-radius:8px;border:2px solid transparent;background:none;color:#fff;font-size:16px;font-weight:600}
+.lang button[aria-pressed=true]{border-color:#fff}
+.lang button:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.drag{outline:3px dashed #ffd76a;outline-offset:-12px}
+</style>
+<header class="top" id="drop"><div class="wrap">
+<div class="lang" role="group" aria-label="Language / ভাষা"><button type="button" lang="en" data-lang="en" aria-pressed="true">English</button><button type="button" lang="bn" data-lang="bn" aria-pressed="false">বাংলা</button></div>
+<h1 data-bn="টার্নিটিন রিপোর্ট আসল, না নকল?">Is this Turnitin report real or fake?</h1>
+<p data-bn="রিপোর্টের PDF দিন। কয়েক সেকেন্ডে দেখুন, নকল হওয়ার কোনো চিহ্ন আছে কি না।">Choose the report’s PDF. In a few seconds you’ll see whether it shows any signs of being fake.</p>
+<div class="pick"><input type="file" id="files" accept="application/pdf,.pdf" multiple><label for="files" data-bn="PDF বেছে নিন">Choose PDFs</label><small data-bn="একসাথে অনেকগুলো দেওয়া যায়। ফাইল আপনার ফোন বা কম্পিউটারেই থাকে, কোথাও আপলোড হয় না।">You can choose several at once. Files stay on your phone or computer and are never uploaded.</small></div>
+</div></header>
+
+<style>
+.main{margin-top:clamp(-72px,-7vw,-48px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.head b{display:block;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+.head span{color:var(--soft);font-size:15px}
+.stamp{flex:none;border:3px solid currentColor;border-radius:8px;padding:5px 13px 3px;font-size:21px;line-height:1.2;transform:rotate(-5deg);text-align:center}
+.bad{color:var(--red)}.warn{color:var(--amber)}.ok{color:var(--blue)}.na{color:var(--soft)}
+.say{font-size:18px;font-weight:500;margin-top:14px}
+.strip{position:relative;height:104px;margin:18px 4px 2px;font-size:14px;line-height:1.3}
+.strip i{position:absolute;top:48px;height:12px;border-radius:6px;background:var(--line);left:0;right:0}
+.strip i.w{background:var(--band);border:2px solid var(--blue);top:46px;height:16px;right:auto}
+.strip u{position:absolute;top:42px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:currentColor}
+.strip em{position:absolute;font-style:normal;white-space:nowrap}
+.strip em b{display:block;font-weight:600;font-size:15px}
+.strip .n{top:0;color:var(--blue)}.strip .d{top:70px}
+.checks{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:4px 8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border:0;padding-bottom:0}
+.checks svg{width:20px;height:20px;margin-top:4px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.checks small{display:block;font-size:15px;color:var(--soft);line-height:1.5}
+details summary{cursor:pointer;padding-top:12px;color:var(--soft);font-size:15px;min-height:44px}
+.eg{color:var(--soft);font-size:15px;margin-bottom:6px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--blue)}
+[hidden]{display:none!important}
+</style>
+<main class="wrap main">
+<section class="card" id="busy" hidden aria-live="polite"><p id="busyt"></p><div class="bar"><i id="busyb"></i></div></section>
+
+<style>
+.sum{display:grid;gap:14px}
+.sum .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.sum label{font-size:15px;color:var(--soft);flex:1 1 200px}
+.sum select,.sum input,button{font:inherit;font-size:16px;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;width:100%}
+button{width:auto;cursor:pointer;font-weight:600;padding-inline:20px}
+button.go{background:var(--pad);color:#fff;border-color:var(--pad)}
+button:focus-visible,select:focus-visible,.sum input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sum small{font-size:15px;color:var(--soft);line-height:1.5}
+textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px}
+</style>
+<section class="card sum" id="sum" hidden>
+<h2 id="sumt" style="margin:0"></h2>
+<div class="row">
+<label><span data-bn="এই ফাইলগুলো সম্পর্কে আপনি কী জানেন?">What do you know about these files?</span><select id="known"><option value="unknown" data-bn="জানি না">Not sure</option><option value="real" data-bn="জানি এগুলো আসল">I know they are real</option><option value="fake" data-bn="জানি এগুলো নকল">I know they are fake</option></select></label>
+<label><span data-bn="কোথা থেকে পাওয়া (ইচ্ছা হলে)">Where they came from (optional)</span><input id="from" maxlength="40" placeholder="For example: seller 1" data-bn-ph="যেমন: সাপ্লায়ার ১"></label>
+</div>
+<div class="row"><button class="go" id="copy" type="button" data-bn="তথ্য কপি করুন">Copy details</button><button id="clear" type="button" data-bn="সব মুছুন">Clear all</button></div>
+<small id="copyt"></small>
+<textarea id="raw" hidden readonly aria-label="Details to copy"></textarea>
+</section>
+
+<div id="out">
+<article class="card" id="eg">
+<p class="eg" data-bn="উদাহরণ: একটা নকল রিপোর্টে যা ধরা পড়ে">Example: what gives a fake report away</p>
+<div class="head"><div><b>Report.pdf</b><span data-bn="AI ৯৪%">AI 94%</span></div><div class="stamp bad" data-bn="নকলের চিহ্ন">Signs of a fake</div></div>
+<p class="say" data-bn="নাম্বার বলছে এক তারিখ, রিপোর্টে লেখা আরেক তারিখ।">The number points to one date. The report prints another.</p>
+<div class="strip"><i></i><i class="w" style="left:4%;width:18%"></i><u class="bad" style="left:92%"></u><em class="n" style="left:4%"><span data-bn="নাম্বার বলছে">Number points to</span><b data-bn="২০ অক্টোবরের দিকে">around 20 October</b></em><em class="d bad" style="right:0;text-align:right"><span data-bn="রিপোর্টে লেখা">Report says</span><b data-bn="২৪ ডিসেম্বর">24 December</b></em></div>
+</article>
+</div>
+
+<style>
+.how{padding-block:clamp(26px,5vw,48px) 10px}
+.how dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 30px;margin:0}
+.how dt{font-weight:600}.how dd{margin:2px 0 0;color:var(--soft);font-size:16px}
+.not{border-top:3px solid var(--ink);margin-top:34px;padding-block:20px 44px}
+.not li{margin-bottom:6px}.not ul{margin:0;padding-inline-start:1.2em}
+.not p{color:var(--soft);font-size:15px;margin-top:16px}
+</style>
+<section class="how">
+<h2 data-bn="কী কী মিলিয়ে দেখে">What it compares</h2>
+<dl>
+<div><dt data-bn="নাম্বার আর তারিখ">Number and date</dt><dd data-bn="Submission ID দিন দিন বাড়ে, টোকেনের মতো। তাই নাম্বার দেখে বোঝা যায় রিপোর্টটা কবেকার।">Submission IDs go up day by day, like queue tickets. So the number shows roughly when a report was made.</dd></div>
+<div><dt data-bn="PDF কীভাবে বানানো">How the PDF was made</dt><dd data-bn="আসল রিপোর্ট নির্দিষ্ট সফটওয়্যারে তৈরি হয়। অন্যভাবে বানালে ভেতরে তার ছাপ থেকে যায়।">Real reports are built by particular software. A PDF made another way carries traces of it inside.</dd></div>
+<div><dt data-bn="সময় আর সাইজ">Time and size</dt><dd data-bn="ফাইলের ভেতরের লুকানো সময় আর সাইজ, রিপোর্টে লেখা সময় আর সাইজের সাথে মেলে কি না।">Whether the hidden time and size of the file agree with what the report prints.</dd></div>
+<div><dt data-bn="জোড়া রিপোর্ট">Paired reports</dt><dd data-bn="একই জমার AI আর প্লেজারিজম রিপোর্ট একসাথে দিলে দেখে, দুইটার তথ্য এক কি না।">Choose the AI report and the similarity report of one submission together, and it checks that they agree.</dd></div>
+</dl>
+</section>
+<section class="not">
+<h2 data-bn="যা এই পেজ বলতে পারে না">What this page can’t tell you</h2>
+<ul>
+<li data-bn="চিহ্ন না পাওয়া মানে ১০০% আসল না। নিশ্চিত হতে পারে শুধু Turnitin, বা যার অ্যাকাউন্ট থেকে জমা হয়েছে সে।">No signs found does not mean 100% real. Only Turnitin, or the person whose account was used, can be certain.</li>
+<li data-bn="চিহ্ন পাওয়া মানে কে বানিয়েছে তা না। কাউকে দোষ দেওয়ার আগে তার কাছে ব্যাখ্যা চান।">Signs of a fake don’t show who made it. Ask for an explanation before you blame anyone.</li>
+<li data-bn="২০২২-২৩ সালের রিপোর্ট আর ইংরেজি-স্প্যানিশ ছাড়া অন্য ভাষার রিপোর্ট এখনো ঠিকমতো চেনে না।">It can’t yet read reports from 2022–23 properly, or reports in languages other than English and Spanish.</li>
+</ul>
+<p id="note"></p>
+</section>
+</main>
+
+<script src="lib/pdf.min.js"></script>
+<script>
+{
+// Known real reports: submission number and submission time (UTC). Five counters run side by side.
+// Add new known real reports here, in rising order; both columns must rise.
+const KNOWN={
+A:[[2743333925,'2023-11-07T16:24'],[2975712240,'2024-07-31T20:10'],[3008299537,'2024-09-15T02:38'],[3084824286,'2024-11-19T04:41'],[3094662253,'2024-11-27T06:28'],[3104028036,'2024-12-06T01:28'],[3136371993,'2025-01-24T10:07'],[3136462044,'2025-01-24T14:20'],[3200928119,'2025-04-01T12:00'],[3399469468,'2025-11-05T12:00'],[3437979189,'2025-12-08T13:58'],[3440632567,'2025-12-10T12:00'],[3450194169,'2025-12-23T07:28'],[3466207605,'2026-01-27T08:10'],[3474410159,'2026-02-06T07:10'],[3475275427,'2026-02-07T15:15'],[3496191196,'2026-03-03T03:21'],[3505112791,'2026-03-12T16:27'],[3533654000,'2026-04-11T08:27'],[3546568629,'2026-04-22T11:39'],[3550658794,'2026-04-26T11:09'],[3553354626,'2026-04-28T08:28'],[3578562154,'2026-05-25T09:11'],[3585177723,'2026-06-02T12:34'],[3589397323,'2026-06-08T04:28'],[3597063065,'2026-06-18T13:07'],[3599408172,'2026-06-22T05:56'],[3600155781,'2026-06-23T12:00'],[3603034735,'2026-06-28T19:06'],[3625940297,'2026-08-11T13:03'],[3648395001,'2026-09-14T02:22'],[3671319230,'2026-10-06T19:16'],[3672860303,'2026-10-08T06:35'],[3688427865,'2026-10-23T12:40'],[3702674697,'2026-11-06T02:53'],[3744673219,'2026-12-24T14:37']],
+B:[[477557130,'2025-07-31T12:43'],[511441417,'2025-10-11T10:22'],[530829154,'2025-11-20T20:16'],[543376975,'2025-12-28T14:48'],[558392092,'2026-02-19T00:18'],[561534572,'2026-02-27T11:05'],[563075819,'2026-03-03T08:17'],[572957796,'2026-03-30T07:15'],[572971248,'2026-03-30T09:40'],[581957150,'2026-04-23T01:03'],[583573649,'2026-04-27T05:51'],[584451397,'2026-04-29T06:33'],[588200156,'2026-05-09T01:33'],[593413828,'2026-05-21T03:35'],[595500230,'2026-05-29T06:56'],[596708491,'2026-06-02T06:27'],[598285078,'2026-06-08T03:31'],[598666621,'2026-06-09T07:36'],[609502126,'2026-07-22T08:11'],[610843260,'2026-07-28T06:51']],
+C:[[113843789,'2025-09-23T10:51'],[113958709,'2025-09-24T01:47'],[114083814,'2025-09-24T14:10'],[124070101,'2025-12-09T04:22'],[124442776,'2025-12-14T10:35'],[125931731,'2026-01-10T09:57'],[125931916,'2026-01-10T10:06'],[126418389,'2026-01-18T06:46'],[126952969,'2026-01-27T04:58'],[127377145,'2026-02-02T11:05'],[135343616,'2026-04-15T18:11'],[142100657,'2026-06-08T05:09'],[144939251,'2026-07-05T12:56'],[146594758,'2026-07-27T08:19'],[146652996,'2026-07-28T01:53'],[146771607,'2026-07-29T06:16'],[147054943,'2026-08-01T09:19'],[151853901,'2026-09-15T21:37'],[151963017,'2026-09-16T18:35'],[152585636,'2026-09-22T10:20'],[152614437,'2026-09-22T17:16'],[152625000,'2026-09-22T23:41'],[152723335,'2026-09-23T17:37'],[153170040,'2026-09-28T16:40'],[155153928,'2026-10-19T02:02'],[159068601,'2026-11-18T14:42']],
+D:[[1468517767,'2020-12-08T09:21'],[1473787193,'2020-12-13T18:00'],[1480228477,'2020-12-21T18:44'],[1480690887,'2020-12-22T23:20'],[1481147652,'2020-12-24T20:10'],[1609273983,'2021-06-20T04:33'],[1609401557,'2021-06-20T13:04'],[1611660282,'2021-06-24T17:48'],[1613335829,'2021-06-28T15:02'],[1613423696,'2021-06-28T18:54'],[1613646328,'2021-06-29T16:06'],[1616075972,'2021-07-05T19:53'],[1620045523,'2021-07-15T18:56'],[1620670466,'2021-07-17T13:00'],[1627282029,'2021-08-07T16:34'],[1645727573,'2021-09-11T02:12'],[1697854449,'2021-11-09T16:17'],[1722238849,'2021-12-06T14:59'],[1729113029,'2021-12-13T21:12'],[1730048654,'2021-12-14T07:59'],[1730063258,'2021-12-14T08:32'],[1730363175,'2021-12-14T17:20'],[2088225758,'2023-05-10T14:33'],[2731825955,'2025-09-23T09:16'],[2873232558,'2026-02-07T15:16'],[2901345156,'2026-03-12T16:27'],[2928384797,'2026-04-11T08:27'],[2943956517,'2026-04-26T11:10'],[2985518986,'2026-06-18T13:07'],[3006816805,'2026-08-02T09:34'],[3052424895,'2026-10-06T19:17'],[3059448845,'2026-10-14T06:41'],[3079544647,'2026-11-04T03:20'],[3097844623,'2026-11-23T06:22'],[3120323196,'2026-12-24T14:39']],
+E:[[320962281,'2025-10-23T02:43'],[321561334,'2025-10-25T02:13'],[337934338,'2025-12-17T12:12'],[387208132,'2026-05-18T16:50'],[392654180,'2026-06-11T01:21'],[394635720,'2026-06-22T08:17'],[395421864,'2026-06-24T15:27'],[395731699,'2026-06-26T03:00'],[396182280,'2026-06-29T07:36'],[396524837,'2026-07-01T08:05'],[414765130,'2026-09-23T15:04'],[427982948,'2026-11-20T04:55']]};
+const TENANT={1:'A',3117:'B',3618:'C',6065:'C',13381:'C',2945:'E'}; // first part of a trn:oid number -> counter
+// Numbers seen on reports already shown to be fake; makers change only a digit or two.
+const FAKES=['3685256809','3685616809','3618658031','3618411075','3618226399','2590419644'];
+// Real reports name their cover fonts early, so the names end in one of these.
+const EARLY=new Set([7098,9742,2000,9750,7572,8450,8659,5824,1848,7888,979,2708,6703,735,8784,9668,250,1275,7720,4525,5563,4869,7959,2163,4824,5845,7592,578,6611,6837,6235,2668,1186,8268,1733,2114,6186,6857,9538,1316]);
+const DAY=864e5,at=p=>Date.parse(p[1]+':00Z');
+const $=i=>document.getElementById(i),bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+// Every text the checks produce is a pair: [English, Bangla]. tr() picks the one in use.
+let lang='en';
+const tr=x=>Array.isArray(x)?x[lang==='bn'?1:0]:x||'';
+const MON=['January February March April May June July August September October November December'.split(' '),'জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর'.split(' ')];
+const EN='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const dayText=(d,m,y)=>[d+' '+MON[0][m]+' '+y,bn(d)+' '+MON[1][m]+' '+bn(y)],say=ms=>{const d=new Date(ms);return dayText(d.getUTCDate(),d.getUTCMonth(),d.getUTCFullYear())};
+
+// What a number says about its own date: best guess, and the earliest and latest date it can have.
+function span(ser,n){
+  const p=ser.filter(x=>x[0]<=n).pop(),q=ser.find(x=>x[0]>=n);
+  if(p&&p===q)return{est:at(p),lo:at(p)-2*DAY,hi:at(p)+2*DAY};
+  if(p&&q){const a=at(p),b=at(q),g=b-a,est=a+g*(n-p[0])/(q[0]-p[0]),tol=3*DAY+.25*g;return{est,lo:Math.max(a-2*DAY,est-tol),hi:Math.min(b+2*DAY,est+tol)}}
+  const e=p||q,far=ser.filter(x=>Math.abs(at(x)-at(e))>=30*DAY),o=p?far.pop():far[0];
+  const est=at(e)+(n-e[0])*(at(o)-at(e))/(o[0]-e[0]),d=Math.abs(est-at(e)),tol=5*DAY+.3*d;
+  return p?{est,lo:at(e)-2*DAY,hi:est+tol,far:d>100*DAY}:{est,lo:est-tol,hi:at(e)+2*DAY,far:d>100*DAY};
+}
+function numberCheck(r){
+  if(!r.num||!r.sub)return{s:'na',t:['The number or the date could not be read.','নাম্বার বা তারিখ পড়া যায়নি।']};
+  const known=r.kind==='old'||!!TENANT[r.tenant],list=r.kind==='old'?(r.num<1e9?[]:['D']):TENANT[r.tenant]?[TENANT[r.tenant]]:['B','C','E'];
+  let best=null;
+  for(const k of list){
+    const w=span(KNOWN[k],r.num),off=r.sub.ms<w.lo?(r.sub.ms-w.lo)/DAY:r.sub.ms>w.hi?(r.sub.ms-w.hi)/DAY:0;
+    const sure=!w.far||(KNOWN[k][0][0]>r.num?r.sub.ms>w.hi:r.sub.ms<w.lo);
+    const s=!off?(w.far?'na':'ok'):!sure?'na':Math.abs(off)<4?'warn':'bad',c={s,w,off,gap:Math.round(Math.abs(r.sub.ms-w.est)/DAY)};
+    if(!best||'ok na warn bad'.split(' ').indexOf(s)<'ok na warn bad'.split(' ').indexOf(best.s))best=c;
+  }
+  if(!best||best.s==='na'||(!known&&best.s!=='ok'))return{s:'na',t:['This number could not be matched to a date.','এই নাম্বারের তারিখ মেলানো গেল না।'],d:['The list has no data yet for this period or this kind of number.','এই সময়ের বা এই ধরনের নাম্বারের তথ্য এখনো তালিকায় নেই।']};
+  const est=say(best.w.est),got=r.sub.text,gap=best.gap;
+  if(best.s==='ok')return{s:'ok',t:['The number and the date agree.','নাম্বার আর তারিখ মেলে।'],d:['This number falls around '+est[0]+'.','এই নাম্বার পড়ে '+est[1]+'-এর দিকে।'],w:best.w};
+  const d=['This number falls around '+est[0]+', but the report says '+got[0]+'. That is about '+gap+(gap===1?' day':' days')+' apart.','এই নাম্বার পড়ে '+est[1]+'-এর দিকে, কিন্তু রিপোর্টে লেখা '+got[1]+'। প্রায় '+bn(gap)+' দিনের গরমিল।'];
+  // Classic design: sending a new file to the same slot keeps the old number, so an old number proves nothing there.
+  if(r.kind==='old'&&best.off>0)return{s:'warn',n:1,t:['The number is older than the date on the report.','নাম্বারটা রিপোর্টের তারিখের চেয়ে পুরনো।'],d:[d[0]+' In the classic design this happens when a new file is sent to the same slot, so it proves nothing by itself.',d[1]+' পুরনো ডিজাইনে একই জায়গায় আবার জমা দিলে এমন হয়, তাই এটা একা প্রমাণ না।'],w:best.w};
+  return{s:best.s,n:best.s==='warn'?1:best.off<0?3:2,t:['The number and the date do not agree.','নাম্বার আর তারিখ মেলে না।'],d,w:best.w};
+}
+
+// Reading the PDF
+const ZONE={UTC:0,GMT:0,CST:-360,CDT:-300,EST:-300,EDT:-240,MST:-420,MDT:-360,PST:-480,PDT:-420,BST:60,WAT:60,CET:60,CEST:120,EET:120,EEST:180,SAST:120,EAT:180,PKT:300,IST:330,BDT:360,WIB:420,HKT:480,SGT:480,AWST:480,JST:540,KST:540,ACST:570,AEST:600,ACDT:630,AEDT:660,NZST:720,NZDT:780};
+const ES='ene feb mar abr may jun jul ago sept oct nov dic'.split(' ');
+function when(s){ // "Sep 23, 2026, 7:37 PM GMT+2", "17 dic 2025, 7:15 GMT-5" or "06-Oct-2026 10:17PM (UTC+0300)"
+  let m=/([A-Z][a-z]{2}) (\d{1,2}), (\d{4}),? (\d{1,2}):(\d\d) ?([AP])M ?(.*)/.exec(s),y,mo,d;
+  if(m){mo=EN.indexOf(m[1]);d=+m[2];y=+m[3]}
+  else if(m=/(\d{1,2})-([A-Z][a-z]{2})-(\d{4}) (\d{1,2}):(\d\d) ?([AP])M ?\(?(.*)/.exec(s)){d=+m[1];mo=EN.indexOf(m[2]);y=+m[3]}
+  else if(m=/(\d{1,2}) ([A-Za-z]{3,4})\.? (\d{4}),? (\d{1,2}):(\d\d) ?(?:([AaPp])[Mm]\b)? ?(.*)/.exec(s)){const k=m[2].slice(0,3).toLowerCase();d=+m[1];mo=EN.findIndex(x=>x.toLowerCase()===k);if(mo<0)mo=ES.findIndex(x=>x.slice(0,3)===k);y=+m[3];if(m[6])m[6]=m[6].toUpperCase()}
+  if(!m||mo<0)return null;
+  const z=/([+-])(\d\d?):?(\d\d)?/.exec(m[7]),name=(/[A-Z]{3,4}/.exec(m[7])||[])[0],off=z?(z[1]==='-'?-1:1)*(z[2]*60+ +(z[3]||0)):ZONE[name],h=m[6]?+m[4]%12+(m[6]==='P'?12:0):+m[4];
+  return{ms:Date.UTC(y,mo,d,h,+m[5])-(off||0)*6e4,sure:off!=null&&(!!z||name!=='IST'),text:dayText(d,mo,y)};
+}
+function pdfTime(s){
+  const m=/^D:(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)(?:([+-])(\d\d)'?(\d\d)?)?/.exec(s||'');
+  return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])-(m[7]?(m[7]==='-'?-1:1)*(+m[8]*60+ +(m[9]||0))*6e4:0):null;
+}
+const bytes=s=>{const m=/([\d.]+) ?([KMG])/i.exec(s||'');return m?m[1]*1024**('KMG'.indexOf(m[2].toUpperCase())+1):0};
+function lines(items){ // text of a page as rows, top to bottom
+  const rows=[];
+  for(const i of items){if(!i.str.trim())continue;const y=i.transform[5],x=i.transform[4],r=rows.find(r=>Math.abs(r.y-y)<2.5);r?r.c.push([x,i.str]):rows.push({y,c:[[x,i.str]]})}
+  return rows.sort((a,b)=>b.y-a.y).map(r=>r.c.sort((a,b)=>a[0]-b[0]));
+}
+const fontName=(page,id)=>new Promise(ok=>{setTimeout(()=>ok(''),2500);try{page.commonObjs.get(id,f=>ok(f&&f.name||''))}catch(e){ok('')}});
+
+async function read(file){
+  const r={name:file.name,size:file.size,checks:[]};
+  const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,disableFontFace:true,verbosity:0}).promise;
+  try{
+    const info=(await doc.getMetadata().catch(()=>({info:{}}))).info||{};
+    r.maker=(info.Producer||'')+' | '+(info.Creator||'');r.title=info.Title||'';r.made=pdfTime(info.CreationDate);r.saved=pdfTime(info.ModDate);r.total=doc.numPages;
+    const p1=await doc.getPage(1),t1=(await p1.getTextContent()).items,L=lines(t1),all=L.map(c=>c.map(x=>x[1]).join(' ')).join('\n');
+    const n=/trn:oid:::(\d+):(\d+)/.exec(all);
+    const es=/Fecha de entrega/.test(all);
+    if(n&&(es||/Submission Date/.test(all))){
+      r.kind='new';r.id=n[0];r.tenant=n[1];r.num=+n[2];r.zero=n[2][0]==='0';
+      const left=L.map(c=>c.filter(x=>x[0]<250).map(x=>x[1]).join(' ')).filter(Boolean),after=k=>left[left.findIndex(l=>l.trim()===k)+1]||'';
+      const F=es?['Fecha de entrega','Fecha de descarga','Nombre del archivo','Tamaño del archivo']:['Submission Date','Download Date','File Name','File Size'];
+      r.sub=when(after(F[0]));r.down=when(after(F[1]));r.file=after(F[2]);r.stated=after(F[3]);
+      const end=L.findIndex(c=>/^(Document Details|Detalles del documento)$/.test(c.map(x=>x[1]).join(' ').trim()));
+      r.rows=end<0?null:L.slice(0,end).filter(c=>c[0][0]>50&&c[0][0]<62).length; // class, assignment, institution
+      r.pages=+(/([\d,.]+) (?:Pages?|páginas?)/.exec(all.replace(/(?:Page \d+ of|Página \d+ de).*/g,''))||[])[1]?.replace(/[,.]/g,'')||0;
+      r.words=(/([\d,.]+) (?:Words?|palabras?)/.exec(all)||[])[1]||'';r.chars=+((/([\d,.]+) (?:Characters?|caracteres)/.exec(all)||[])[1]||'0').replace(/[,.]/g,'');
+      await p1.getOperatorList();
+      const names=await Promise.all([...new Set(t1.filter(i=>i.str.trim()).map(i=>i.fontName))].map(i=>fontName(p1,i)));
+      r.sign=names.some(f=>/^(?:[A-Z]{6}\+)?(?:NotoSans|LexendDeca)-[A-Za-z]+-\d{1,4}$/.test(f));r.fonts=names;r.early=names.some(f=>EARLY.has(+(/-(\d{1,4})$/.exec(f)||[])[1]));
+      let body=0,count=0,other=0,order=0;
+      for(let i=1;i<=doc.numPages;i++){
+        const p=await doc.getPage(i),items=(await p.getTextContent()).items,w=p.view[2]-p.view[0],text=items.map(x=>x.str).join(' ');
+        const lab=/(?:Page|Página) (\d+) (?:of|de) (\d+) - /.exec(text),ids=text.match(/trn:oid:::\d+:\d+/g)||[];
+        if(!lab||+lab[1]!==i||+lab[2]!==doc.numPages)order++;
+        if(ids.some(x=>x!==r.id))other++;
+        if(i<=3){const s=/(\*|\d{1,3})\s*%\s*(?:detected as AI|detectado como IA)/.exec(text),o=/(\d{1,3})\s*%\s*Overall Similarity/.exec(text);if(s)r.score=['AI '+s[1]+'%','AI '+bn(s[1])+'%'];else if(o)r.score=['Similarity '+o[1]+'%','প্লেজারিজম '+bn(o[1])+'%']}
+        if(/- (?:(?:Integrity|AI Writing) Submission|En\S+ de )/.test(text)){body++;for(const x of items){const s=x.str.trim();if(!s||/Submission ID|Identificador de la entrega|trn:oid|^(?:Page|Página) \d+ |^turnitin$/.test(s)||(/^\d{1,3}$/.test(s)&&(x.transform[4]<45||x.transform[4]>w-45)))continue;count+=s.replace(/\s/g,'').length}}
+        p.cleanup();
+      }
+      Object.assign(r,{body,count,other,order});
+    }else if(!n&&/pdf-lib/.test(r.maker)&&/Document Details/.test(all)&&/Cover Page/.test(all))r.noid=true;
+    else{
+      const o=/Submission ID:\s*(\d{6,})/.exec(all);
+      if(o&&/Submission date:/.test(all)){
+        r.kind='old';r.id=o[1];r.num=+o[1];r.sub=when((/Submission date:\s*(.+)/.exec(all)||[])[1]||'');
+        const f=/File name:\s*(.+?)\s*\(([\d.]+[KMG])\)/.exec(all);r.file=f?f[1]:'';r.stated=f?f[2]:'';
+        r.words=(/Word count:\s*(\d+)/.exec(all)||[])[1]||'';r.chars=+((/Character count:\s*(\d+)/.exec(all)||[])[1]||0);r.score=['Classic design','পুরনো ডিজাইন'];
+      }
+    }
+  }finally{doc.destroy()}
+  r.words=(r.words||'').replace(/[,.]/g,'');
+  return judge(r);
+}
+
+// The checks
+function judge(r){
+  if(!r.kind){r.level=r.noid?'noid':'na';return r}
+  const add=(s,t,d,n=1)=>r.checks.push({s,t,d,n}),kb=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+  const c=r.numCheck=numberCheck(r);r.checks.push(c);
+  if(r.zero)add('bad',['The number starts with a zero. Real numbers never do.','নাম্বারটা শূন্য দিয়ে শুরু, আসল নাম্বার এমন হয় না।'],'',3);
+  if(c.s!=='ok'&&r.kind==='new'){const f=FAKES.find(x=>x.length===(''+r.num).length&&[...x].filter((q,i)=>q!==(''+r.num)[i]).length<=2);if(f)add('bad',['The number follows the pattern of a report already found to be fake.','এই নাম্বারের ছাঁচ আগে ধরা পড়া নকল রিপোর্টে আছে।'],['Matching number: '+f,'মিলে যাওয়া নাম্বার '+f],2)}
+  const lib=/pdf-lib/.test(r.maker),mins=(a,b)=>(a-b)/6e4;
+  const away=m=>{const h=m>=120,n=Math.round(h?m/60:m);add('warn',['The download time does not match.','ডাউনলোডের সময় মেলে না।'],['The time printed on the report and the time inside the file are '+n+(h?' hours':n===1?' minute':' minutes')+' apart.','রিপোর্টে লেখা সময় আর ফাইলের ভেতরের সময়ে '+bn(n)+(h?' ঘণ্টার':' মিনিটের')+' ফারাক।'])};
+  if(r.kind==='new'){
+    if(!lib)add('warn',['The PDF was made or saved again by other software.','PDF-টা অন্য সফটওয়্যারে তৈরি বা আবার সেভ করা।'],['Ask for the original file, not a copy that was saved again.','মূল ফাইলটা চেয়ে নিন, আবার সেভ করা কপি না।'],2);
+    else if(!r.sign)add('bad',['The PDF was not made by Turnitin’s software.','PDF-টা Turnitin-এর সফটওয়্যারে তৈরি না।'],['It carries that software’s name inside, but the file was built another way.','ভেতরে সেই সফটওয়্যারের নাম লেখা, কিন্তু ফাইলটা আসলে অন্যভাবে বানানো।'],3);
+    else if(!r.early)add('warn',['The PDF is not built like a real report.','PDF-এর ভেতরের গঠন আসল রিপোর্টের মতো না।'],['In real reports the cover page is made first. Here it was made last.','আসল রিপোর্টে কভার পেজ আগে তৈরি হয়, এখানে সবার শেষে।']);
+    else add('ok',['The PDF is built the way real reports are.','PDF-টা আসল রিপোর্টের মতো করেই তৈরি।']);
+    if(r.tenant==='1'&&r.rows===1)add('warn',['The cover page has no class or assignment name.','কভার পেজে ক্লাস আর অ্যাসাইনমেন্টের নাম নেই।'],['Real reports with this kind of number print the class, the assignment and the institution.','এই ধরনের নাম্বারের আসল রিপোর্টে ক্লাস, অ্যাসাইনমেন্ট আর প্রতিষ্ঠান, তিনটাই লেখা থাকে।']);
+    if(lib){ // a file saved again by another program has lost these traces
+      if(r.down&&r.down.sure&&r.saved){const m=mins(r.saved,r.down.ms);m>=-1.6&&m<=2.2?add('ok',['The download time is right.','ডাউনলোডের সময় ঠিক আছে।']):away(Math.abs(m))}
+      if(/\.docx?$/i.test(r.file)&&r.made&&r.saved&&r.sub&&r.sub.sure){const m=mins(r.made,r.sub.ms);
+        /^Microsoft Word - /.test(r.title)&&Math.abs(r.saved-r.made)>2e3&&m>=-1.6&&m<=20?add('ok',['It has the traces of a submitted Word file.','Word ফাইল জমা দেওয়ার চিহ্ন আছে।']):add('warn',['It has no traces of a submitted Word file.','Word ফাইল জমা দেওয়ার চিহ্ন নেই।'],['Real reports keep a mark of the moment of submission. This one does not.','আসল রিপোর্টে জমা দেওয়ার মুহূর্তের ছাপ থাকে, এখানে নেই।'])}
+      if(/\.pdf$/i.test(r.file)&&bytes(r.stated))r.size<.6*bytes(r.stated)?add('warn',['The file size does not add up.','ফাইলের সাইজ মেলে না।'],['The submitted PDF is listed as '+r.stated+', yet the whole report is only '+kb(r.size)+'.','লেখা আছে জমা দেওয়া PDF '+r.stated+', অথচ পুরো রিপোর্ট মাত্র '+kb(r.size)+'।']):add('ok',['The file size is right.','ফাইলের সাইজ ঠিক আছে।']);
+    }
+    const cut=r.order||(r.pages&&r.pages!==r.body);
+    if(r.other)add('bad',['The pages do not all carry the same number.','সব পাতায় একই নাম্বার নেই।'],'',3);
+    else if(cut)add('warn',['The page count does not add up.','পাতার হিসাব মেলে না।'],['Pages may have been removed or added.','কোনো পাতা বাদ বা যোগ হয়ে থাকতে পারে।'],2);
+    else add('ok',['Every page has the same number and the page count is right.','সব পাতায় একই নাম্বার, পাতার হিসাবও ঠিক।']);
+    if(!cut&&r.chars&&r.count>r.chars*.3){const d=Math.abs(r.count/r.chars-1);d>.08?add('warn',['The character count does not add up.','অক্ষরের হিসাব মেলে না।'],['The report says '+r.chars.toLocaleString('en')+', but '+r.count.toLocaleString('en')+' were counted.','লেখা আছে '+r.chars.toLocaleString('en')+', গুনে পাওয়া গেল '+r.count.toLocaleString('en')+'।']):add('ok',['The character count is right.','অক্ষরের হিসাব মেলে।'])}
+  }else{
+    const chrome=/Skia\/PDF/.test(r.maker)&&/Chromium/.test(r.maker),early=/wkhtmltopdf/.test(r.maker)&&r.sub&&r.sub.ms<Date.UTC(2021,5,1); // the maker before mid 2021
+    chrome||early?add('ok',['The PDF is built the way real reports are.','PDF-টা আসল রিপোর্টের মতো করেই তৈরি।']):add('warn',['The PDF was made or saved again by other software.','PDF-টা অন্য সফটওয়্যারে তৈরি বা আবার সেভ করা।'],['Ask for the original file.','মূল ফাইলটা চেয়ে নিন।'],2);
+    if(r.made&&r.sub){const m=mins(r.made,r.sub.ms);m>=-1.6?add('ok',['The file was made after the submission, as it should be.','জমার পরেই ফাইল তৈরি হয়েছে, সময় ঠিক আছে।']):add('bad',['The file was made before the submission, which is impossible.','জমার আগেই ফাইল তৈরি হয়েছে, এটা সম্ভব না।'],'',3)}
+  }
+  if(r.sub&&r.down&&r.down.ms<r.sub.ms)add('bad',['The download is dated before the submission, which is impossible.','জমার আগেই ডাউনলোড লেখা, এটা সম্ভব না।'],'',3);
+  return level(r);
+}
+function level(r){
+  // points: 3 or more = fake signs, 2 = suspicious, 1 = one small mismatch, which proves nothing alone
+  const w=r.checks.reduce((a,c)=>a+(c.s==='bad'||c.s==='warn'?c.n||1:0),0);
+  r.level=w>=3?'bad':w===2?'warn':w?'minor':r.numCheck&&r.numCheck.s==='na'?'part':'ok';return r;
+}
+function pairs(list){ // the AI and the similarity report of one submission must agree
+  for(const r of list){if(!r.kind)continue;r.checks=r.checks.filter(c=>!c.pair);
+    const o=list.find(x=>x!==r&&x.id===r.id&&x.kind===r.kind&&x.sub&&r.sub&&Math.abs(x.sub.ms-r.sub.ms)<18e4&&['pages','words','chars','stated'].some(k=>x[k]!==r[k]));
+    if(o){const k=['pages','words','chars','stated'].find(k=>o[k]!==r[k]),u={pages:[' pages',' পাতা'],words:[' words',' শব্দ'],chars:[' characters',' অক্ষর'],stated:['','']}[k];
+      r.checks.splice(1,0,{pair:1,s:'bad',n:3,t:['Two reports of the same submission disagree.','একই জমার ২টা রিপোর্টে তথ্য আলাদা।'],d:['This one says '+r[k]+u[0]+', the other says '+o[k]+u[0]+'.','এখানে লেখা '+r[k]+u[1]+', অন্যটায় '+o[k]+u[1]+'।']})}
+    level(r)}
+}
+
+// Drawing the results
+const STAMP={
+bad:['bad',['Signs of a fake','নকলের চিহ্ন'],['There are strong signs that this report is fake.','নকল হওয়ার শক্ত চিহ্ন আছে।']],
+warn:['warn',['Suspicious','সন্দেহজনক'],['Some things don’t match, but that is not enough to call it fake. Ask for the original file and an explanation.','গরমিল আছে, কিন্তু নিশ্চিত করে নকল বলা যায় না। মূল ফাইল আর ব্যাখ্যা চান।']],
+minor:['warn',['Small mismatch','ছোট গরমিল'],['There is one small mismatch. It does not prove a fake by itself.','একটা ছোট গরমিল আছে। এটা একা নকলের প্রমাণ না।']],
+ok:['ok',['No signs found','চিহ্ন নেই'],['No signs of a fake were found. Only Turnitin can confirm it 100%.','নকল হওয়ার কোনো চিহ্ন পাওয়া যায়নি। তবে ১০০% নিশ্চিত করতে পারে শুধু Turnitin।']],
+part:['na',['Partly checked','আংশিক'],['Everything that could be checked agrees, but the number could not be matched to a date.','যতটুকু দেখা গেছে, গরমিল নেই। তবে নাম্বারটা মেলানো যায়নি।']],
+noid:['na',['No ID','ID নেই'],['This report has no Submission ID or date, so there is nothing to compare. Ask for a report that shows them.','রিপোর্টটায় Submission ID আর তারিখ নেই, তাই মেলানোর উপায় নেই। ID-সহ রিপোর্ট চান।']],
+na:['na',['Not recognised','অচেনা'],['No Submission ID or submission date was found, so this page can’t say whether it is real or fake. It may be the original assignment, a picture or scan, or a report in another language.','ফাইলটায় Submission ID আর জমার তারিখ পাওয়া যায়নি, তাই আসল না নকল কিছুই বলা যাচ্ছে না। এটা মূল অ্যাসাইনমেন্ট, ছবি বা স্ক্যান, বা অন্য ভাষার রিপোর্ট হতে পারে।']],
+err:['na',['Didn’t open','খোলেনি'],['This file could not be opened. It may be damaged or locked with a password.','ফাইলটা খোলা গেল না। নষ্ট বা পাসওয়ার্ড দেওয়া হতে পারে।']]};
+const ICON={ok:'M4 11l4 4 8-9',warn:'M10 4v8M10 16v.1',bad:'M5 5l10 10M15 5L5 15',na:'M5 10h10'};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function strip(r){
+  const w=r.numCheck.w;if(!w)return null;
+  const lo=Math.min(w.lo,r.sub.ms),hi=Math.max(w.hi,r.sub.ms),pad=(hi-lo)*.06+DAY,x=v=>100*(v-lo+pad)/(hi-lo+2*pad),s=el('div','strip'),mark=x(r.sub.ms),mid=x((w.lo+w.hi)/2),col=r.numCheck.s==='ok'?'ok':r.numCheck.s;
+  s.append(el('i'));const b=el('i','w');b.style.left=x(w.lo)+'%';b.style.width=x(w.hi)-x(w.lo)+'%';s.append(b);
+  const u=el('u',col);u.style.left=mark+'%';s.append(u);
+  const put=(cls,p,a,t)=>{const e=el('em',cls,tr(a));e.append(el('b','',tr(t)));if(p<30)e.style.left=Math.max(0,p-9)+'%';else if(p>70){e.style.right=Math.max(0,91-p)+'%';e.style.textAlign='right'}else{e.style.left=p+'%';e.style.transform='translateX(-50%)';e.style.textAlign='center'}s.append(e)};
+  const est=say(w.est);
+  put('n',mid,['Number points to','নাম্বার বলছে'],['around '+est[0],est[1]+'-এর দিকে']);put('d '+col,mark,['Report says','রিপোর্টে লেখা'],r.sub.text);
+  return s;
+}
+function card(r){
+  const [cls,stamp,text]=STAMP[r.level],a=el('article','card'),h=el('div','head'),l=el('div');
+  l.append(el('b','',r.name),el('span','',tr(r.score)));h.append(l,el('div','stamp '+cls,tr(stamp)));a.append(h,el('p','say',tr(text)));
+  if(r.kind){const s=strip(r);if(s)a.append(s);
+    const row=c=>{const li=el('li'),g=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(g.namespaceURI,'path'),d=el('div','',tr(c.t));g.setAttribute('viewBox','0 0 20 20');g.setAttribute('class',c.s);p.setAttribute('d',ICON[c.s]);g.append(p);if(c.d)d.append(el('small','',tr(c.d)));li.append(g,d);return li};
+    const top=['bad','warn'].flatMap(s=>r.checks.filter(c=>c.s===s)),rest=r.checks.filter(c=>!top.includes(c)),u=el('ul','checks');
+    if(top.length){u.append(...top.map(row));a.append(u)}
+    if(rest.length){const d=el('details'),v=el('ul','checks');d.append(el('summary','',tr(top.length?['What is right ('+rest.length+')','যেগুলো ঠিক আছে ('+bn(rest.length)+'টা)']:['What was compared ('+rest.length+')','কী কী মিলিয়ে দেখা হলো ('+bn(rest.length)+'টা)'])));v.append(...rest.map(row));d.append(v);a.append(d)}
+  }
+  return a;
+}
+const done=[];
+function show(){
+  pairs(done);const rank={bad:0,warn:1,minor:2,part:3,noid:3,na:4,err:4,ok:5};
+  $('out').replaceChildren(...[...done].sort((a,b)=>rank[a.level]-rank[b.level]).slice(0,300).map(card));
+  const n=l=>done.filter(r=>l.includes(r.level)).length,N=done.length;
+  const bits=[[n(['bad']),' with signs of a fake','টায় নকলের চিহ্ন'],[n(['warn']),' suspicious','টা সন্দেহজনক'],[n(['minor']),' with a small mismatch','টায় ছোট গরমিল'],[n(['ok']),' with no signs','টায় চিহ্ন নেই'],[n(['part','noid','na','err']),' not fully checked','টা যাচাই হয়নি']].filter(b=>b[0]);
+  $('sumt').textContent=tr([N+(N===1?' file: ':' files: ')+bits.map(b=>b[0]+b[1]).join(', '),bn(N)+'টা ফাইল: '+bits.map(b=>bn(b[0])+b[2]).join(', ')]);$('sum').hidden=!N;$('raw').hidden=true;
+}
+let busy=false;
+async function run(files){
+  files=[...files].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(busy||!files.length)return;
+  if(!window.pdfjsLib){$('busy').hidden=false;$('busyt').textContent=tr(['The page did not load fully. Check your internet connection and open it again.','পেজটা পুরো লোড হয়নি। ইন্টারনেট দেখে আবার খুলুন।']);return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';
+  busy=true;$('busy').hidden=false;let i=0;
+  for(const f of files){
+    i++;$('busyt').textContent=tr(['Checking '+i+' of '+files.length,'দেখা হচ্ছে: '+bn(i)+'/'+bn(files.length)]);$('busyb').style.width=100*(i-1)/files.length+'%';
+    await new Promise(r=>setTimeout(r));
+    let r;try{r=await read(f)}catch(e){r={name:f.name,level:'err',checks:[]}}
+    const same=done.findIndex(x=>x.name===r.name&&x.size===r.size&&x.id===r.id);same<0?done.push(r):done[same]=r;
+  }
+  busy=false;$('busy').hidden=true;$('files').value='';show();
+}
+$('files').addEventListener('change',e=>run(e.target.files));
+for(const t of ['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('drag',t==='dragover');if(t==='drop')run(e.dataTransfer.files)});
+const iso=ms=>ms?new Date(ms).toISOString().slice(0,16):'';
+$('copy').addEventListener('click',async()=>{
+  const head='report-check v3 | known='+$('known').value+' | from='+$('from').value.replace(/[|\n]/g,' ');
+  const rows=done.filter(r=>r.kind).map(r=>[r.kind,r.id,iso(r.sub&&r.sub.ms),iso(r.down&&r.down.ms),iso(r.made),iso(r.saved),(/\.(\w+)$/.exec(r.file||'')||[])[1]||'',r.stated||'',Math.round(r.size/1024)+'KB',r.pages||'',(r.words||'').replace(/,/g,''),r.chars||'',r.count||'',r.sign?'sign':'nosign',(r.maker||'').replace(/ \(http[^)]*\)/g,'').slice(0,60),r.level,r.checks.filter(c=>c.s==='bad'||c.s==='warn').length].join(','));
+  const text=head+'\nkind,id,submitted,downloaded,made,saved,type,stated,size,pages,words,chars,counted,sign,maker,result,flags\n'+rows.join('\n');
+  $('raw').value=text;
+  try{await navigator.clipboard.writeText(text);$('copyt').textContent=tr(['Copied. Paste it where you need it.','কপি হয়েছে। এখন যেখানে দরকার সেখানে পেস্ট করুন।'])}catch(e){$('raw').hidden=false;$('raw').select();$('copyt').textContent=tr(['Select the text below and copy it.','নিচের লেখাটা ধরে কপি করুন।'])}
+});
+const sample=$('eg');
+$('clear').addEventListener('click',()=>{done.length=0;$('sum').hidden=true;$('out').replaceChildren(sample)});
+// Language: opens in English; ?lang=bn or #bn opens it in Bangla, and the last choice is remembered.
+function setLang(l,keep){
+  lang=l==='bn'?'bn':'en';const root=document.documentElement;root.lang=lang;document.title=tr(['Report Check','রিপোর্ট যাচাই']);
+  for(const e of [...document.querySelectorAll('[data-bn]'),...sample.querySelectorAll('[data-bn]')]){e.dataset.en??=e.textContent;e.textContent=e.dataset[lang]}
+  const f=$('from');f.dataset.enPh??=f.placeholder;f.placeholder=f.dataset[lang+'Ph'];
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+  const all=Object.values(KNOWN).flat(),last=say(Math.max(...all.map(at)));
+  $('note').textContent=tr(['This is an experimental version. It is not made or approved by Turnitin. Dates are compared with '+all.length+' known reports, the latest from '+last[0]+'.','এটা পরীক্ষামূলক ভার্সন। Turnitin-এর নিজের বা অনুমোদিত টুল না। তারিখ মেলানো হয় '+bn(all.length)+'টা জানা রিপোর্টের সাথে, শেষটা '+last[1]+'-এর।']);
+  $('copyt').textContent=tr(['This copies only report numbers, dates, sizes and results. It never copies file names, author names or any text from the report.','কপি হবে শুধু রিপোর্টের নাম্বার, তারিখ, সাইজ আর ফলাফল। ফাইলের নাম, লেখকের নাম বা ভেতরের লেখা কপি হয় না।']);
+  if(done.length)show();
+  if(keep)try{localStorage.setItem('report-check-lang',lang)}catch(e){}
+}
+for(const b of document.querySelectorAll('[data-lang]'))b.addEventListener('click',()=>setLang(b.dataset.lang,true));
+let first=(/[?&#](?:lang=)?(bn|en)\b/.exec(location.search+location.hash)||[])[1];
+if(!first)try{first=localStorage.getItem('report-check-lang')}catch(e){}
+setLang(first);
+window.reportCheck={read,span,KNOWN,done,run,setLang};
+}
+</script>
+</body>
+</html>
